@@ -349,6 +349,28 @@ Edit the text to match who can attend the workshop. For instance:
 </p>
 {% endcomment %}
 
+{% comment %}
+EVENTBRITE
+
+This block includes the Eventbrite registration widget if
+'eventbrite' has been set in the header.  You can delete it if you
+are not using Eventbrite, or leave it in, since it will not be
+displayed if the 'eventbrite' field in the header is not set.
+{% endcomment %}
+
+{% if page.eventbrite %}
+<strong>Some adblockers block the registration window. If you do not see the registration box below, please check your adblocker settings.</strong>
+<div id="eventbrite-widget-container"></div>
+<script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
+<script type="text/javascript">
+    window.EBWidgets.createWidget({
+        // Required
+        widgetType: 'checkout',
+        eventId: {{page.eventbrite}},
+        iframeContainerId: 'eventbrite-widget-container',
+    });
+</script>
+{% endif %}
 
 {% comment %}
 COLLABORATIVE NOTES
